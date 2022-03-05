@@ -58,3 +58,46 @@
 
 * 화면에 어떤 UI를 표시하기보다 Child VC를 가지고 관리하는 역할을 한다.
 * 하지만 이를 사용할 때 상속을 전혀 사용하지 않는다.
+
+# map, flatMap을 활용해서 함수를 Composition하는 방법
+
+### map 함수는 Sequence(array), Optional, Result, Publisher 모두 사용가능하다.
+
+```swift
+let result = [1,2,3].map { $0 + 1 } // [2,3,4]
+let result2 = [1,2,3].map { $0 + 1 }.map { "만 \($0) 살"} // ["만 2 살","만 3 살","만 4 살 "]
+
+let num: Int? = 1
+let result3 = num.map { $0 + 1} // Optional(2)
+
+let num: Int? = nil
+let result4 = num.map { $0 + 1} // nil
+
+let myResult: Result<Int, Error> = .success(2)
+let result5 = myResult.map { $0 + 1 } // success(3)
+
+```
+
+
+
+### 공통점
+
+#### 1. 4가지 모두 generic 타입
+
+* `Optional`: Wraped라는 Generic Type을 가짐.
+
+<img width=50% alt="image" src="https://user-images.githubusercontent.com/42789819/156874231-34b98409-8f7b-48b9-afdd-2ff0c7f6b932.png">
+
+* `Sequece`: Sequence는 protocol이지만 associatedtype으로 Element라는 Generic Type을 가짐
+
+<img width=49% alt="image" src="https://user-images.githubusercontent.com/42789819/156874329-46a3719a-077a-49b3-9095-e3647701f5b9.png"><img width=49% alt="image" src="https://user-images.githubusercontent.com/42789819/156874289-7e2d6ef6-b383-482f-860a-24cd17847309.png">
+
+* `Result`: Success, Failure라는 Generic Type을 가짐
+
+<img width=50% alt="image" src="https://user-images.githubusercontent.com/42789819/156874680-ced46c3a-8741-4874-8677-963a64b2487d.png">
+
+
+
+* `Publisher`: Publisher도 Protocol이지만 associatedType으로 Output이라는  Generic Type을 가짐
+
+<img width=49% alt="image" src="https://user-images.githubusercontent.com/42789819/156874364-e2e3e7bc-e8f5-4489-9f22-cd791728526a.png"><img width=49% src="https://user-images.githubusercontent.com/42789819/156874373-8d5d4bcb-d94e-4437-9290-175acb88fdc6.png">
