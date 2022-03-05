@@ -15,6 +15,7 @@
 우리가 어떤 아키텍쳐를 택하던 `Composition`을 연습하고 활용하지 않는다면 Massvie ~ 시리즈가 계속해서 늘어날 것이다. 
 
 
+
 # Composition(합성, 조립)의 필요성
 
 > A way to combine objects and data types into more complex ones
