@@ -100,3 +100,22 @@ let result5 = myResult.map { $0 + 1 } // success(3)
 * `Publisher`: Publisher도 Protocol이지만 associatedType으로 Output이라는  Generic Type을 가짐
 
 <img width=49% alt="image" src="https://user-images.githubusercontent.com/42789819/156874364-e2e3e7bc-e8f5-4489-9f22-cd791728526a.png"><img width=49% src="https://user-images.githubusercontent.com/42789819/156874373-8d5d4bcb-d94e-4437-9290-175acb88fdc6.png">
+
+#### 2. 4가지 모두 transform이라는 함수를 인자로 받는다
+
+* Optional
+
+  <img width=70% alt="image" src="https://user-images.githubusercontent.com/42789819/156874450-97f764e6-79b3-4745-a2fe-545c252c7a86.png">
+
+* Sequence
+
+  <img width=70% alt="image" src="https://user-images.githubusercontent.com/42789819/156874468-9d23b60c-319b-428a-947d-6b2363ee6251.png">
+
+* Result
+
+  <img width=70% alt="image" src="https://user-images.githubusercontent.com/42789819/156874483-812c6627-cc10-46e7-83c0-15a2557bd3ef.png">
+
+* Publisher
+
+  <img width=70% alt="image" src="https://user-images.githubusercontent.com/42789819/156874489-807e84a3-a385-4af6-88d1-c7bdddd69e1a.png">
+
