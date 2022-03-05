@@ -101,19 +101,19 @@ let result5 = myResult.map { $0 + 1 } // success(3)
 
 * `Optional`
 
-  <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874450-97f764e6-79b3-4745-a2fe-545c252c7a86.png">
+  <img width=60% alt="image" src="https://user-images.githubusercontent.com/42789819/156874450-97f764e6-79b3-4745-a2fe-545c252c7a86.png">
 
 * `Sequence`
 
-  <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874468-9d23b60c-319b-428a-947d-6b2363ee6251.png">
+  <img width=60% alt="image" src="https://user-images.githubusercontent.com/42789819/156874468-9d23b60c-319b-428a-947d-6b2363ee6251.png">
 
 * `Result`
 
-  <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874483-812c6627-cc10-46e7-83c0-15a2557bd3ef.png">
+  <img width=60% alt="image" src="https://user-images.githubusercontent.com/42789819/156874483-812c6627-cc10-46e7-83c0-15a2557bd3ef.png">
 
 * `Publisher`
 
-  <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874489-807e84a3-a385-4af6-88d1-c7bdddd69e1a.png">
+  <img width=60% alt="image" src="https://user-images.githubusercontent.com/42789819/156874489-807e84a3-a385-4af6-88d1-c7bdddd69e1a.png">
 
 
 ### 그래서 하고자 하는 말은
