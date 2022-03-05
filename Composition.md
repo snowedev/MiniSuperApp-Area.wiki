@@ -4,12 +4,10 @@
 
 대표적으로 MVC는  Massive View Controller 라고 불릴만큼 프로젝트의 규모가 커질수록 뷰컨이 하는 일이 너무 많아져서, 테스트 및 유지보수의 관점에서 좋지 못한 아키텍쳐였다. 그래서 사람들이 많이 사용하는 MVVM은 그럼 Massvie ViewController의 사례에서 완전히 벗어났을까?
 
-그렇지 않다. MVVM도 ViewModel이 하는 일이 많아지면 Massive ViewModel이 될 수 있다. 모든 아키텍쳐는  Massive 해질 수 있다. 아래처럼..
+그렇지 않다. MVVM도 ViewModel이 하는 일이 많아지면 Massive ViewModel이 될 수 있다. 모든 아키텍쳐는  Massive 해질 수 있다.
 
 * MVC : Massive ViewController
-
 * MVVM: Massive ViewModel
-
 * RIBs: Massive Interactor
 
 우리가 어떤 아키텍쳐를 택하던 `Composition`을 연습하고 활용하지 않는다면 Massvie ~ 시리즈가 계속해서 늘어날 것이다. 
@@ -32,20 +30,20 @@
 
 앞으로 점점 많이 사용 될 SwiftUI의 View들은 value타입인데(value타입에는 대표적으로 Struct가 있다.), 이들은 상속을 할 수 없기 때문에 이를 확장하기 위해서는 Composition을 활용해야한다.
 
-### `상속(화이트박스)`
+### 상속(화이트박스)
+
+<img width= 60% src="https://user-images.githubusercontent.com/42789819/156726817-e5d65102-caba-4eda-9786-51c0d80e3674.png">  
 
 * B에서 A의 setup을 부르고 B 내부 레이아웃을 잡는 형식이다. 이는 A와 굉장히 끈끈하게 엮여있기에 나중에 유지보수 관점에서 좋지 않다. 
 * B는 A의 모든 것을 알고있다.(화이트박스)
 
-<img width="696" src="https://user-images.githubusercontent.com/42789819/156726817-e5d65102-caba-4eda-9786-51c0d80e3674.png">
 
+### Composition(블랙박스)
 
-### `Composition(블랙박스)`
+<img width= 60% src="https://user-images.githubusercontent.com/42789819/156726870-272cbf47-0627-4ddf-8b82-7ba70dba4f5a.png">
 
 * 조립의 역할만 하는 C가 새롭게 생겨나고, 그 결과 A와 B의 의존성을 분리할 수 있다.  
 * A와 B는 서로의 존재를 모른다(블랙박스)
-
-<img width="688" src="https://user-images.githubusercontent.com/42789819/156726870-272cbf47-0627-4ddf-8b82-7ba70dba4f5a.png">
 
 
 
@@ -60,9 +58,9 @@
 * 화면에 어떤 UI를 표시하기보다 Child VC를 가지고 관리하는 역할을 한다.
 * 하지만 이를 사용할 때 상속을 전혀 사용하지 않는다.
 
-# map, flatMap을 활용해서 함수를 Composition하는 방법
+## map, flatMap을 활용해서 함수를 Composition하는 방법
 
-### map 함수는 Sequence(array), Optional, Result, Publisher 모두 사용가능하다.
+map 함수는 Sequence(array), Optional, Result, Publisher 모두 사용가능하다.
 
 ```swift
 let result = [1,2,3].map { $0 + 1 } // [2,3,4]
@@ -79,11 +77,9 @@ let result5 = myResult.map { $0 + 1 } // success(3)
 
 ```
 
-
-
 ### 공통점
 
-#### 1. 4가지 (타입/프로토콜) 모두 generic 타입
+#### 첫 번째, 4가지 (타입/프로토콜) 모두 generic 타입
 
 * `Optional`: Wraped라는 Generic Type을 가짐.  
     <img width=50% src="https://user-images.githubusercontent.com/42789819/156874231-34b98409-8f7b-48b9-afdd-2ff0c7f6b932.png">
@@ -101,30 +97,28 @@ let result5 = myResult.map { $0 + 1 } // success(3)
 
 
 
-#### 2. 4가지 map 모두 transform이라는 함수를 인자로 받는다
+#### 두 번째, 4가지 map 모두 transform이라는 함수를 인자로 받는다
 
 * Optional
 
-  <img width=70% alt="image" src="https://user-images.githubusercontent.com/42789819/156874450-97f764e6-79b3-4745-a2fe-545c252c7a86.png">
+  <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874450-97f764e6-79b3-4745-a2fe-545c252c7a86.png">
 
 * Sequence
 
-  <img width=70% alt="image" src="https://user-images.githubusercontent.com/42789819/156874468-9d23b60c-319b-428a-947d-6b2363ee6251.png">
+  <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874468-9d23b60c-319b-428a-947d-6b2363ee6251.png">
 
 * Result
 
-  <img width=70% alt="image" src="https://user-images.githubusercontent.com/42789819/156874483-812c6627-cc10-46e7-83c0-15a2557bd3ef.png">
+  <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874483-812c6627-cc10-46e7-83c0-15a2557bd3ef.png">
 
 * Publisher
 
-  <img width=70% alt="image" src="https://user-images.githubusercontent.com/42789819/156874489-807e84a3-a385-4af6-88d1-c7bdddd69e1a.png">
+  <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874489-807e84a3-a385-4af6-88d1-c7bdddd69e1a.png">
 
 
 ### 그래서 하고자 하는 말은
 
-transform 함수의 역할은 `A를 B로 만들어주는 것`, 수식으로 나타내면 ` F<A> - (map-transfrom) -> F<B>`
-
-따라서 우리는  `A를 B로 만들어주는` transform 함수만 잘 만들어두면 여러 곳에서 같은 역할을 하는 함수를 구현할 수 있다.
+transform 함수의 역할은 `A를 B로 만들어주는 것`, 수식으로 나타내면 ` F<A> - (map-transfrom) -> F<B>`으로 표현된다. 따라서 우리는  `A를 B로 만들어주는` transform 함수만 잘 만들어두면 여러 곳에서 같은 역할을 하는 함수를 구현할 수 있다.
 
 
 ### 그럼 FlatMap은 언제 사용할까?
