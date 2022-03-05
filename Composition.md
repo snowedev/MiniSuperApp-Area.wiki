@@ -124,3 +124,60 @@ let result5 = myResult.map { $0 + 1 } // success(3)
 transform 함수의 역할은 `A를 B로 만들어주는 것`, 수식으로 나타내면 ` F<A> - (map-transfrom) -> F<B>`
 
 따라서 우리는  `A를 B로 만들어주는` transform 함수만 잘 만들어두면 여러 곳에서 같은 역할을 하는 함수를 구현할 수 있다.
+
+
+### 그럼 FlatMap은 언제 사용할까?
+
+기존에 쓰던 map은 Optional의 경우 `Optional<A> - (map) - Optional<B>`의 역할을 해주고 있었다.  
+그런데 Int의 이니셜라이저는 Failable하기 때문에 transform함수가 `A -> Optional(B)`의 역할을 한다.  
+때문에 map을 돌리면 `Optional<A> - (map) -> Optional<Optional<B>>` 의 결과가 나온다.
+  
+```swift
+let ageString: String? = "10"
+let result6 = ageString.map { Int($0) }
+
+if let x = ageString.map(Int.init), let y = x {
+  print(y)
+}
+// 방법1. 위처럼 if let을 두번 해주어야 10.
+
+if case let .some(.some(x)) = ageString.map(Int.init) {
+  print(x)
+}
+// 방법2
+
+if case let x?? = ageString.map(Int.init) {
+  print(x)
+}
+// 방법3
+```
+
+이럴 때 `flatMap`을 사용한다. transform함수가 `A- > Optional<B>` 가 되는건 동일하지만, `Optional<A> - (flatMap) -> Optional<B>`의 결과가 나온다.
+
+```swift
+let result6 = ageString.flatMap(Int.init)
+```
+
+이렇듯 map과 map, flatMap을 사용하면 굉장히 작은 함수들을 Composition을 해서 더 복잡한 작업을 파이프라인처럼 구성할 수 있게 된다.
+
+```swift
+// MARK: 우리가 JSON데이터를 디코딩해서 뷰에 뿌리는 과정 
+struct MyModel: Decodable {
+  let name: String
+}
+
+if let data = UserDefault.standard.data(forKey: "my_data_key") {
+  if let model = try? JSONDecoder().decode(MyModel.self, from: data) {
+    let welcomeMessage = "Hello \(model.name)"
+    myLabel.text = welcomMessage
+  }
+}
+
+// MARK: 우리가 JSON데이터를 디코딩해서 뷰에 뿌리는 과정-map, flatMap활용
+let welcomeMessage = UserDefaults.standard.data(forKey: "my_data_key")
+.flatMap { try? JSONDecoder().decode(MyModel.self, from: $0)}
+.map(\.name)
+.map { "Hello \($0)" }
+
+myLabel.text = welcomeMessage
+```
