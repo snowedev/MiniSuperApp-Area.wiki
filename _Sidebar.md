@@ -3,5 +3,5 @@
 #### [앱과 비즈니스 로직](https://github.com/snowedev/MiniSuperApp-Area/wiki/앱과-비즈니스-로직)
 #### [복잡한 플로우 만들기(1)](https://github.com/snowedev/MiniSuperApp-Area/wiki/복잡한-플로우-만들기(1))
 #### [복잡한 플로우 만들기(2)](https://github.com/snowedev/MiniSuperApp-Area/wiki/복잡한-플로우-만들기(2))
-#### [복잡한 플로우 만들기(3-1)](https://github.com/snowedev/MiniSuperApp-Area/wiki/복잡한-플로우-만들기(3)-1탄)
-#### [복잡한 플로우 만들기(3-2)](https://github.com/snowedev/MiniSuperApp-Area/wiki/복잡한-플로우-만들기(3)-2탄)
+#### [복잡한 플로우 만들기(3) 1탄](https://github.com/snowedev/MiniSuperApp-Area/wiki/복잡한-플로우-만들기(3)-1탄)
+#### [복잡한 플로우 만들기(3) 2탄](https://github.com/snowedev/MiniSuperApp-Area/wiki/복잡한-플로우-만들기(3)-2탄)
