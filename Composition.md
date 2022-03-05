@@ -82,26 +82,25 @@ let result5 = myResult.map { $0 + 1 } // success(3)
 
 ### 공통점
 
-#### 1. 4가지 모두 generic 타입
+#### 1. 4가지 (타입/프로토콜) 모두 generic 타입
 
-* `Optional`: Wraped라는 Generic Type을 가짐.
-<img width=50% alt="image" src="https://user-images.githubusercontent.com/42789819/156874231-34b98409-8f7b-48b9-afdd-2ff0c7f6b932.png">
+* `Optional`: Wraped라는 Generic Type을 가짐.  
+    <img width=50% src="https://user-images.githubusercontent.com/42789819/156874231-34b98409-8f7b-48b9-afdd-2ff0c7f6b932.png">
 
-* `Sequece`: Sequence는 protocol이지만 associatedtype으로 Element라는 Generic Type을 가짐
-
-<img width=49% alt="image" src="https://user-images.githubusercontent.com/42789819/156874329-46a3719a-077a-49b3-9095-e3647701f5b9.png"><img width=49% alt="image" src="https://user-images.githubusercontent.com/42789819/156874289-7e2d6ef6-b383-482f-860a-24cd17847309.png">
-
-* `Result`: Success, Failure라는 Generic Type을 가짐
-
-<img width=50% alt="image" src="https://user-images.githubusercontent.com/42789819/156874680-ced46c3a-8741-4874-8677-963a64b2487d.png">
+* `Sequece`: Sequence는 protocol이지만 associatedtype으로 Element라는 Generic Type을 가짐  
+    <img width=55% alt="image" src="https://user-images.githubusercontent.com/42789819/156874329-46a3719a-077a-49b3-9095-e3647701f5b9.png"> <img width=34% alt="image" src="https://user-images.githubusercontent.com/42789819/156874289-7e2d6ef6-b383-482f-860a-24cd17847309.png">
 
 
+* `Result`: Success, Failure라는 Generic Type을 가짐  
+    <img width=50% alt="image" src="https://user-images.githubusercontent.com/42789819/156874680-ced46c3a-8741-4874-8677-963a64b2487d.png">
 
-* `Publisher`: Publisher도 Protocol이지만 associatedType으로 Output이라는  Generic Type을 가짐
 
-<img width=49% alt="image" src="https://user-images.githubusercontent.com/42789819/156874364-e2e3e7bc-e8f5-4489-9f22-cd791728526a.png"><img width=49% src="https://user-images.githubusercontent.com/42789819/156874373-8d5d4bcb-d94e-4437-9290-175acb88fdc6.png">
+* `Publisher`: Publisher도 Protocol이지만 associatedType으로 Output이라는  Generic Type을 가짐  
+    <img width=49% alt="image" src="https://user-images.githubusercontent.com/42789819/156874364-e2e3e7bc-e8f5-4489-9f22-cd791728526a.png"> <img width=49% src="https://user-images.githubusercontent.com/42789819/156874373-8d5d4bcb-d94e-4437-9290-175acb88fdc6.png">
 
-#### 2. 4가지 모두 transform이라는 함수를 인자로 받는다
+
+
+#### 2. 4가지 map 모두 transform이라는 함수를 인자로 받는다
 
 * Optional
 
@@ -119,3 +118,9 @@ let result5 = myResult.map { $0 + 1 } // success(3)
 
   <img width=70% alt="image" src="https://user-images.githubusercontent.com/42789819/156874489-807e84a3-a385-4af6-88d1-c7bdddd69e1a.png">
 
+
+### 그래서 하고자 하는 말은
+
+transform 함수의 역할은 `A를 B로 만들어주는 것`, 수식으로 나타내면 ` F<A> - (map-transfrom) -> F<B>`
+
+따라서 우리는  `A를 B로 만들어주는` transform 함수만 잘 만들어두면 여러 곳에서 같은 역할을 하는 함수를 구현할 수 있다.
