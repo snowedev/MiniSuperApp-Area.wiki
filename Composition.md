@@ -176,3 +176,9 @@ let welcomeMessage = UserDefaults.standard.data(forKey: "my_data_key")
 
 myLabel.text = welcomeMessage
 ```
+
+# 모듈화의 중요성
+
+<img width=34% alt="image" src="https://user-images.githubusercontent.com/42789819/156727039-38c54862-1fe5-411c-b2c8-8eafbfd5228c.png"> <img width=55% alt="image" src="https://user-images.githubusercontent.com/42789819/156727068-b8f74a4e-d2b5-456d-a8b4-1b845b4670d7.png">
+
+왼쪽의 것을 여러 독립적인 모듈로 나누면 오른쪽처럼 복잡한 참조관계를 해소할 수 있다.
