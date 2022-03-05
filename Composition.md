@@ -181,4 +181,16 @@ myLabel.text = welcomeMessage
 
 <img width=34% alt="image" src="https://user-images.githubusercontent.com/42789819/156727039-38c54862-1fe5-411c-b2c8-8eafbfd5228c.png"> <img width=55% alt="image" src="https://user-images.githubusercontent.com/42789819/156727068-b8f74a4e-d2b5-456d-a8b4-1b845b4670d7.png">
 
-왼쪽의 것을 여러 독립적인 모듈로 나누면 오른쪽처럼 복잡한 참조관계를 해소할 수 있다.
+왼쪽처럼 택시호출 모듈 하나만 존재한다면 해당 모듈이 하는 일이 너무 많아진다. 하지만 이것을 여러 독립적인 모듈로 나누면 오른쪽처럼 복잡한 참조관계를 해소할 수 있다. 각 모듈이 자신의 UI만 가지고 모듈자체를 조립하는 방식으로 구성한다면 훨씬 참조관계가 직선적이며 재사용성도 좋아질것이다.
+
+## Composition을 염두하고 만든 아키텍쳐
+대표적으로 Redux, RIBs가 있다. 두 아키텍쳐 모두 자칫하면 Massive가 될 수 있는 점을 고려하여 만들어져있다.
+
+그 중에서도 RIBs는 Interactor, Router기반의 아키텍쳐인 VIPER의 발전형 아키텍쳐인데, `Builder`, `Router`, `Interactor`, `Presenter`, `View`가 모여 하나의 Riblet을 이룬다.
+
+<img width=100% alt="image" src="https://user-images.githubusercontent.com/42789819/156727197-e92ee3ab-f5d9-4633-931b-9f8dee726495.png">
+
+하나의 Riblet은 여러개의 자식 Riblet을 가질 수 있기 떄문에 Composititon에 최적화되어있으며 다음과 같은 트리 구조로 나타낼 수 있다.
+
+<img width=100% alt="image" src="https://user-images.githubusercontent.com/42789819/156727262-2e835bf1-44c2-449a-909b-f196e88cce36.png">
+
