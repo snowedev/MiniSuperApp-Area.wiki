@@ -85,7 +85,6 @@ let result5 = myResult.map { $0 + 1 } // success(3)
 #### 1. 4가지 모두 generic 타입
 
 * `Optional`: Wraped라는 Generic Type을 가짐.
-
 <img width=50% alt="image" src="https://user-images.githubusercontent.com/42789819/156874231-34b98409-8f7b-48b9-afdd-2ff0c7f6b932.png">
 
 * `Sequece`: Sequence는 protocol이지만 associatedtype으로 Element라는 Generic Type을 가짐
