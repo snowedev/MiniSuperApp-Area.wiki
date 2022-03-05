@@ -99,19 +99,19 @@ let result5 = myResult.map { $0 + 1 } // success(3)
 
 #### 두 번째, 4가지 map 모두 transform이라는 함수를 인자로 받는다
 
-* Optional
+* `Optional`
 
   <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874450-97f764e6-79b3-4745-a2fe-545c252c7a86.png">
 
-* Sequence
+* `Sequence`
 
   <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874468-9d23b60c-319b-428a-947d-6b2363ee6251.png">
 
-* Result
+* `Result`
 
   <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874483-812c6627-cc10-46e7-83c0-15a2557bd3ef.png">
 
-* Publisher
+* `Publisher`
 
   <img width=45% alt="image" src="https://user-images.githubusercontent.com/42789819/156874489-807e84a3-a385-4af6-88d1-c7bdddd69e1a.png">
 
@@ -121,7 +121,7 @@ let result5 = myResult.map { $0 + 1 } // success(3)
 transform 함수의 역할은 `A를 B로 만들어주는 것`, 수식으로 나타내면 ` F<A> - (map-transfrom) -> F<B>`으로 표현된다. 따라서 우리는  `A를 B로 만들어주는` transform 함수만 잘 만들어두면 여러 곳에서 같은 역할을 하는 함수를 구현할 수 있다.
 
 
-### 그럼 FlatMap은 언제 사용할까?
+### 그럼 `flatMap`은 언제 사용할까?
 
 기존에 쓰던 map은 Optional의 경우 `Optional<A> - (map) - Optional<B>`의 역할을 해주고 있었다.  
 그런데 Int의 이니셜라이저는 Failable하기 때문에 transform함수가 `A -> Optional(B)`의 역할을 한다.  
