@@ -48,7 +48,7 @@
 
 
 
-# iOS 프레임워크에서 컴포지션의 활용 예(Composi pattern)
+# iOS 프레임워크에서 Composi pattern 활용 예
 
 `UIView `
 
