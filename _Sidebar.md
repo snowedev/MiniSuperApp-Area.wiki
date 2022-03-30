@@ -8,4 +8,4 @@
 ---
 #### [모듈화(Modularization)](https://github.com/snowedev/MiniSuperApp-Area/wiki/모듈화(Modularization))
 #### [느슨한결합](https://github.com/snowedev/MiniSuperApp-Area/wiki/느슨한결합)
-#### [의존성 주입 패턴](https://github.com/snowedev/MiniSuperApp-Area/wiki/의존성 주입 패턴)
+#### [의존성 주입 패턴](https://github.com/snowedev/MiniSuperApp-Area/wiki/의존성-주입-패턴)
